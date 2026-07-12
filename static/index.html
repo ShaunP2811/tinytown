@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tinytown</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◍</span>
+      <h1>tinytown</h1>
+      <span id="mode-badge" class="badge">…</span>
+    </div>
+    <div class="clock">
+      <span id="clock">--:--</span>
+      <span id="phase" class="phase">—</span>
+    </div>
+    <div class="controls">
+      <button id="btn-pause" class="ctrl" title="Pause">❚❚</button>
+      <button id="btn-1x" class="ctrl active" title="1x speed">1×</button>
+      <button id="btn-5x" class="ctrl" title="5x speed">5×</button>
+      <span class="sep"></span>
+      <button id="btn-graph" class="ctrl" title="Toggle relationship graph">⇄ ties</button>
+      <button id="btn-rumors" class="ctrl" title="Trace how rumors spread & mutate">🌱 rumors</button>
+      <button id="btn-gazette" class="ctrl" title="Read the nightly Gazette">📰 gazette</button>
+      <button id="btn-voices" class="ctrl" title="Toggle villager voices">🔊 voices</button>
+      <button id="btn-reset" class="ctrl" title="Fresh town">⟳ reset</button>
+    </div>
+  </header>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" title="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="stage">
+      <canvas id="world"></canvas>
+      <div class="stage-footer">
+        <form id="event-form" class="event-form">
+          <input id="event-text" type="text"
+                 placeholder="Inject an event — e.g. a mysterious package arrives at the cafe" />
+          <select id="event-loc" title="Where?">
+            <option value="">nearest</option>
+          </select>
+          <button type="submit">Inject</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="villager-panel" class="panel empty">
+        <div class="panel-hint">Click a villager to inspect their mind.</div>
+      </div>
+
+      <div class="feed-wrap">
+        <h3>Town activity</h3>
+        <div id="feed" class="feed"></div>
+      </div>
+
+      <div class="stats">
+        <h3>LLM budget <span id="cost" class="cost">$0.0000</span></h3>
+        <ul id="llm-stats">
+          <li>real calls <b id="s-real">0</b></li>
+          <li>saved (free) <b id="s-free">0</b></li>
+          <li>cache hits <b id="s-cache">0</b></li>
+          <li>mock calls <b id="s-mock">0</b></li>
+          <li>budget skips <b id="s-skip">0</b></li>
+          <li>tokens <b id="s-tok">0</b></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
