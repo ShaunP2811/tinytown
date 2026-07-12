@@ -86,6 +86,23 @@ docker build -t tinytown .
 docker run -p 8000:8000 tinytown          # mock mode
 ```
 
+## Deploy
+
+tinytown is a **stateful, always-on app** (a background simulation loop + a
+WebSocket live view), so it needs a host that runs a persistent process — **not**
+a serverless platform like Vercel.
+
+**Render (one-click Blueprint):** the repo ships a [`render.yaml`](render.yaml).
+In Render, choose **New → Blueprint**, pick this repo, and deploy. It runs
+keyless in mock mode; add `ANTHROPIC_API_KEY` in the dashboard for live LLM.
+
+**Anywhere else:** it's Dockerized, or just run
+`uvicorn main:app --host 0.0.0.0 --port $PORT`. Point `TINYTOWN_DB` at a writable
+path (a mounted volume if you want memories to survive restarts).
+
+> Serverless (Vercel/Lambda) won't work: functions are ephemeral (the sim can't
+> keep ticking), don't support WebSockets, and have a read-only filesystem.
+
 ---
 
 ## Architecture

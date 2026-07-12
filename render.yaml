@@ -1,0 +1,21 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: push to GitHub, then in Render → New → Blueprint, pick this repo.
+services:
+  - type: web
+    name: tinytown
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      # SQLite lives on the ephemeral disk; fine for a demo (resets on redeploy).
+      # For persistence across deploys, add a paid Render disk and point this at it.
+      - key: TINYTOWN_DB
+        value: /tmp/tinytown.db
+      # Leave unset to run in mock mode (no key). Set it in the Render dashboard
+      # to enable live Claude decisions — marked secret so it isn't committed.
+      - key: ANTHROPIC_API_KEY
+        sync: false
